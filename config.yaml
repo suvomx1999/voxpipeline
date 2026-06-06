@@ -1,0 +1,30 @@
+# VoxPipeline — Central Configuration
+# All tuneable values live here. Do not hardcode values in source files.
+
+paths:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  diarized_dir: "data/diarized"
+  tagged_dir: "data/tagged"
+  output_dir: "data/output"
+  logs_dir: "logs"
+
+audio:
+  target_sample_rate: 16000
+  target_channels: 1            # mono
+  min_segment_duration: 0.5     # seconds — discard shorter segments
+  silence_threshold_db: -40
+
+diarization:
+  model: "pyannote/speaker-diarization-3.1"
+  min_speakers: 1
+  max_speakers: 10
+
+emotion:
+  model: "ehcalabres/wav2vec2-lg-xlsr-en-speech-emotion-recognition"
+  batch_size: 8
+  confidence_threshold: 0.4     # tag as "uncertain" below this
+
+pipeline:
+  max_retries: 3
+  retry_delay_seconds: 5
